@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Public Movie Reviews</title>
+</head>
+<body>
+    <h1>Avaliações Publicadas</h1>
+    <hr>
+    {% for review in reviews %}
+        <article>
+            <h2><a href="{% url 'review_detail' review.pk %}">{{ review.title }}</a></h2>
+            <p><strong>Autor:</strong> {{ review.author.username }} | <strong>Nota:</strong> {{ review.get_rating_display }}</p>
+            <p><strong>Publicado em:</strong> {{ review.published_at|date:"d/m/Y H:i" }}</p>
+            <p>{{ review.body|truncatewords:30 }}</p>
+        </article>
+        <hr>
+    {% empty %}
+        <p>Nenhuma avaliação publicada até o momento.</p>
+    {% endfor %}
+</body>
+</html>

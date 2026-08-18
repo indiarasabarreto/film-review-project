@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ review.title }}</title>
+</head>
+<body>
+    <a href="{% url 'review_list' %}">← Voltar para a lista</a>
+    <h1>{{ review.title }}</h1>
+    <p><strong>Autor:</strong> {{ review.author.username }}</p>
+    <p><strong>Nota:</strong> {{ review.get_rating_display }}</p>
+    <p><strong>Publicado em:</strong> {{ review.published_at|date:"d/m/Y H:i" }}</p>
+    <hr>
+    <div>
+        {{ review.body|linebreaks }}
+    </div>
+</body>
+</html>
